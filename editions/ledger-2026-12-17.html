@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cannabis Ledger — Thursday, December 17, 2026</title>
+<style>
+  :root{
+    --paper:#f6f6f0; --paper-2:#efefe6; --panel:#eae9dd;
+    --ink:#16170f; --ink-soft:#474839; --ink-faint:#6d6e5d;
+    --hair:#cdcdbd; --rule:#16170f;
+    --pine:#1f4d2e; --pine-soft:#3c6b4a;
+    --gain:#1c7a48; --loss:#b0392c; --flag:#9a5b12;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14150d; --paper-2:#1b1c12; --panel:#202115;
+      --ink:#ecece0; --ink-soft:#b0b1a0; --ink-faint:#84856f;
+      --hair:#34362a; --rule:#4a4c3c;
+      --pine:#77b389; --pine-soft:#9ccaa9;
+      --gain:#54c088; --loss:#e28a79; --flag:#d0a24e;
+    }
+  }
+  :root[data-theme="dark"]{
+      --paper:#14150d; --paper-2:#1b1c12; --panel:#202115;
+      --ink:#ecece0; --ink-soft:#b0b1a0; --ink-faint:#84856f;
+      --hair:#34362a; --rule:#4a4c3c;
+      --pine:#77b389; --pine-soft:#9ccaa9;
+      --gain:#54c088; --loss:#e28a79; --flag:#d0a24e;
+  }
+  :root[data-theme="light"]{
+      --paper:#f6f6f0; --paper-2:#efefe6; --panel:#eae9dd;
+      --ink:#16170f; --ink-soft:#474839; --ink-faint:#6d6e5d;
+      --hair:#cdcdbd; --rule:#16170f;
+      --pine:#1f4d2e; --pine-soft:#3c6b4a;
+      --gain:#1c7a48; --loss:#b0392c; --flag:#9a5b12;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--ink)}
+  .sheet{
+    max-width:1120px;margin:0 auto;background:var(--paper);
+    padding:clamp(18px,4vw,54px) clamp(16px,4vw,56px) 40px;
+    font-family:var(--serif);line-height:1.5;
+  }
+  @media(min-width:820px){ .sheet{box-shadow:0 0 0 1px var(--hair)} }
+
+  /* ---------- Masthead ---------- */
+  .flag-top{display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);padding-bottom:8px;gap:12px;flex-wrap:wrap}
+  .flag-top .edt{color:var(--pine);font-weight:700}
+  .rule-2{border:0;border-top:3px double var(--rule);margin:0}
+  .rule-1{border:0;border-top:1px solid var(--rule);margin:0}
+  .hair{border:0;border-top:1px solid var(--hair);margin:0}
+  .nameplate{display:flex;align-items:center;justify-content:center;gap:18px;
+    padding:14px 0 6px;text-align:center}
+  .nameplate svg{flex:none}
+  .nameplate h1{font-size:clamp(34px,7vw,68px);line-height:.92;margin:0;
+    font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+  .nameplate .kicker{display:block;font-family:var(--sans);font-weight:700;
+    font-size:clamp(9px,1.5vw,12px);letter-spacing:.34em;color:var(--pine);
+    text-transform:uppercase;margin-bottom:6px}
+  .folio{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-soft);padding:7px 2px;flex-wrap:wrap}
+  .folio b{color:var(--ink)}
+
+  /* ---------- Structure ---------- */
+  section{margin-top:26px}
+  .band{font-family:var(--sans);text-transform:uppercase;letter-spacing:.18em;
+    font-size:12px;font-weight:700;color:var(--pine);
+    display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .band::after{content:"";flex:1;border-top:1px solid var(--hair)}
+  h2.hed{font-family:var(--serif);font-weight:700;text-wrap:balance;margin:0}
+  .dek{color:var(--ink-soft);font-style:italic}
+  .byline{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ---------- Lead ---------- */
+  .lead{display:grid;grid-template-columns:1fr;gap:26px}
+  @media(min-width:860px){.lead{grid-template-columns:1.9fr 1fr;gap:34px}}
+  .lead-main h2{font-size:clamp(26px,4.4vw,42px);line-height:1.04}
+  .lead-main .sub{font-size:clamp(15px,2vw,18px);margin:.5em 0 0;color:var(--ink-soft);font-style:italic}
+  .drop::first-letter{float:left;font-size:3.6em;line-height:.72;padding:6px 10px 0 0;
+    font-weight:700;color:var(--pine)}
+  .lead-main p{margin:.85em 0}
+  .rail{border-top:2px solid var(--rule);padding-top:10px}
+  .rail h3{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    margin:0 0 10px;color:var(--ink)}
+  .tape{display:flex;flex-direction:column;gap:0}
+  .tape .row{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair);
+    font-family:var(--sans);font-size:12.5px}
+  .tape .tk{font-family:var(--mono);font-weight:700;color:var(--pine);flex:none;min-width:58px;
+    font-variant-numeric:tabular-nums}
+  .tape .st{color:var(--ink-soft)}
+  .pill{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;padding:2px 7px;border-radius:2px;border:1px solid currentColor}
+  .up{color:var(--gain)} .down{color:var(--loss)} .watch{color:var(--flag)}
+
+  .callout{background:var(--panel);border-left:3px solid var(--pine);
+    padding:12px 16px;margin:16px 0;font-size:14px}
+  .callout .lab{font-family:var(--sans);font-weight:700;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--pine);display:block;margin-bottom:4px}
+
+  /* ---------- Priority cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:1px;background:var(--hair);
+    border:1px solid var(--hair)}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--paper);padding:16px 16px 18px}
+  .card .co{font-family:var(--serif);font-size:20px;font-weight:700;margin:0;line-height:1.1}
+  .card .tkr{font-family:var(--mono);font-size:12px;color:var(--pine);font-weight:700}
+  .card .status{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;margin:8px 0 10px;display:inline-block}
+  .s-quiet{color:var(--ink-faint)} .s-live{color:var(--flag)}
+  .card ul{margin:6px 0 0;padding-left:16px;font-size:13px}
+  .card li{margin:6px 0}
+  .card .cal{font-family:var(--sans);font-size:11px;color:var(--ink-soft);margin-top:12px;
+    border-top:1px solid var(--hair);padding-top:8px}
+  .flagmark{color:var(--flag);font-weight:700}
+
+  /* ---------- Deal tracker ---------- */
+  .tablewrap{overflow-x:auto;border:1px solid var(--hair)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+  thead th{background:var(--panel);font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:2px solid var(--rule);color:var(--ink)}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td .deal{font-weight:700}
+  td.date{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums}
+  .tag{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 6px;border-radius:2px;white-space:nowrap}
+  .t-close{background:rgba(28,122,72,.14);color:var(--gain)}
+  .t-ann{background:rgba(154,91,18,.16);color:var(--flag)}
+  .t-court{background:rgba(176,57,44,.14);color:var(--loss)}
+
+  /* ---------- Docket timeline ---------- */
+  .docket{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:820px){.docket{grid-template-columns:1.3fr 1fr}}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+  .timeline li{position:relative;padding:0 0 16px 20px;font-size:13.5px}
+  .timeline li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;
+    border-radius:50%;background:var(--paper);border:2px solid var(--pine)}
+  .timeline li.done::before{background:var(--pine)}
+  .timeline .d{font-family:var(--mono);font-size:11.5px;color:var(--pine);font-weight:700;
+    display:block;letter-spacing:.02em}
+  .nextbox{background:var(--panel);padding:16px;align-self:start}
+  .nextbox h4{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    margin:0 0 10px;color:var(--pine)}
+  .nextbox ol{margin:0;padding-left:18px;font-size:13px}
+  .nextbox li{margin:7px 0}
+
+  /* ---------- Headlines / two-col ---------- */
+  .twocol{columns:2;column-gap:34px;column-rule:1px solid var(--hair)}
+  @media(max-width:640px){.twocol{columns:1}}
+  .hl{break-inside:avoid;margin:0 0 15px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+  .hl h3{font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 4px;line-height:1.18}
+  .hl p{margin:0;font-size:13px;color:var(--ink-soft)}
+  .hl .src{font-family:var(--sans);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--pine);font-weight:700}
+
+  /* ---------- Notable ---------- */
+  .notable{list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr;gap:0}
+  .notable li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair);
+    font-size:14px}
+  .notable .dt{font-family:var(--mono);font-size:11px;color:var(--pine);font-weight:700;flex:none;
+    min-width:52px;font-variant-numeric:tabular-nums}
+
+  /* ---------- Sources / colophon ---------- */
+  .sources{font-family:var(--sans);font-size:12px;color:var(--ink-soft);line-height:1.7}
+  .sources a{color:var(--pine)}
+  .sources li{margin:4px 0}
+  a{color:var(--pine);text-decoration:none;border-bottom:1px solid var(--hair)}
+  a:hover{border-bottom-color:var(--pine)}
+  a:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+  .colophon{margin-top:30px;border-top:3px double var(--rule);padding-top:14px;
+    font-family:var(--sans);font-size:11px;color:var(--ink-faint);line-height:1.7}
+  .colophon b{color:var(--ink-soft)}
+  /* ---------- Print / PDF: external-ready, controlled page breaks ---------- */
+  @media print{
+    :root{
+      --paper:#fff; --paper-2:#f3f3ea; --panel:#f0efe6;
+      --ink:#14150d; --ink-soft:#45463a; --ink-faint:#6b6c5b;
+      --hair:#c7c7b8; --rule:#14150d;
+      --pine:#1c4a2b; --pine-soft:#3a6748;
+      --gain:#1a7346; --loss:#a8362a; --flag:#8f5410;
+    }
+    @page{ size:Letter; margin:0.55in; }
+    body{ background:#fff; }
+    .sheet{ box-shadow:none; max-width:none; padding:0; }
+    /* keep headings attached to their content */
+    .band,h1,h2,h3,h4{ break-after:avoid; page-break-after:avoid; }
+    .nameplate,.folio{ break-inside:avoid; }
+    /* never split these mid-element across a page */
+    .card,.callout,.hl,.nextbox,.notable li,.timeline li,.tape .row,.colophon{
+      break-inside:avoid; page-break-inside:avoid; }
+    /* keep whole bordered boxes together — move to next page rather than split */
+    .rail,.tablewrap,.docket>div{ break-inside:avoid; page-break-inside:avoid; }
+    section{ break-inside:auto; }
+    /* stack multi-column layouts so nothing straddles a page edge */
+    .lead,.docket{ display:block; }
+    .lead-main{ margin-bottom:16px; }
+    .rail{ border-top:2px solid var(--rule); margin-top:14px; padding-top:10px; }
+    .cards{ display:block; border:0; background:transparent; }
+    .cards .card{ border:1px solid var(--hair); margin-bottom:9px; }
+    .twocol{ columns:1; }
+    /* tables: repeat header, keep rows intact */
+    table{ break-inside:auto; }
+    thead{ display:table-header-group; }
+    tr{ break-inside:avoid; page-break-inside:avoid; }
+    .tablewrap{ overflow:visible; }
+    a{ border-bottom:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <!-- ============ MASTHEAD ============ -->
+  <div class="flag-top">
+    <span>Deal-Desk Intelligence</span>
+    <span class="edt">★ Daily Edition ★</span>
+    <span>Cannabis &amp; Hemp Capital Markets</span>
+  </div>
+  <hr class="rule-1">
+  <div class="nameplate">
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+      <g fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M26 47 V27"/>
+        <path d="M26 27 C26 14 20 7 12 4 C15 13 17 20 26 27"/>
+        <path d="M26 27 C26 14 32 7 40 4 C37 13 35 20 26 27"/>
+        <path d="M26 30 C24 20 16 15 6 15 C10 24 15 29 26 30"/>
+        <path d="M26 30 C28 20 36 15 46 15 C42 24 37 29 26 30"/>
+        <path d="M26 33 C25 27 19 24 11 25 C15 31 19 33 26 33"/>
+        <path d="M26 33 C27 27 33 24 41 25 C37 31 33 33 26 33"/>
+      </g>
+    </svg>
+    <div>
+      <span class="kicker">PGP Capital Advisors</span>
+      <h1>The Cannabis Ledger</h1>
+    </div>
+  </div>
+  <hr class="rule-2">
+  <div class="folio">
+    <span>Vol. I &nbsp;·&nbsp; Daily</span>
+    <span><b>Thursday, December 17, 2026</b></span>
+    <span>Prepared for the Deal Team</span>
+  </div>
+  <hr class="rule-1">
+
+  
+  <section class="lead">
+    <div class="lead-main">
+      <p class="byline">Page One · The Big Story</p>
+      <h2 class="hed">MSOS Rebounds 2.2% Intraday to $3.49 as the Aurora Vote Nears — and the Hemp Ban Remains Law</h2>
+      <p class="sub">The cannabis ETF is trading higher after Tuesday's pullback; the next hard date is Dec. 23, when Aurora and Organigram holders vote.</p>
+      <p class="drop">No new transaction or priority-name release surfaced in today's sweep; no new DEA or Congressional action on hemp was found. The calendar is firm: Aurora and Organigram hold special shareholder meetings on <b>Dec. 23</b> (proxy deadline Dec. 21) on Organigram's C$7.80-per-share arrangement, which both boards back and which has ISS and Glass Lewis support. Curaleaf's hostile bid remains open, reported through Jan. 25, 2027, and Aurora's board continues to urge rejection.</p>
+      <p>On hemp, the federal total-THC limit took effect Dec. 11 after Congress did not act and a Texas federal judge declined emergency relief, writing that Congress is the likelier venue for a fix. No new legislative movement was found in the window. Curaleaf's most recent releases found are its Dec. 4 offer extension and early-December Florida openings (84 Florida stores, 194 nationwide).</p>
+      <div class="callout">
+        <span class="lab">Why it matters to PGP</span>
+        The Aurora contest is the live price-discovery event for consolidation: a stock-heavy friendly deal versus a hostile bid from a U.S. MSO. Its outcome on Dec. 23 sets a reference point for cross-border LP/MSO transactions. Hemp-THC revenue should be underwritten as impaired until Congress acts.
+      </div>
+    </div>
+    <aside class="rail">
+      <h3>On the Tape</h3>
+      <div class="tape">
+        <div class="row"><span class="tk">MSOS</span><span class="st"><b>$3.485</b> intraday, +2.20% <span class="pill up">Up</span></span></div>
+        <div class="row"><span class="tk">ACB</span><span class="st">Aurora/Organigram votes <b>Dec 23</b> <span class="pill watch">Catalyst</span></span></div>
+        <div class="row"><span class="tk">HEMP</span><span class="st">Federal limit in force since Dec 11 <span class="pill down">Risk</span></span></div>
+        <div class="row"><span class="tk">AAWH</span><span class="st">PA/MI divestiture: no buyer named <span class="pill watch">Watch</span></span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section>
+    <p class="band">Today's Roundup · Priority Coverage</p>
+    <div class="cards">
+      <div class="card">
+        <p class="co">Ascend Wellness</p>
+        <span class="tkr">CSE: AAWH.U · OTCQX: AAWH</span>
+        <div class="status s-quiet">● Quiet · no new release</div>
+        <ul>
+          <li>No new release in the window. Newswire and search results showed nothing dated in the window; the latest dated item found is the Oct. 2026 Lewis Center, Ohio opening (7th Ohio store).</li>
+          <li>Latest item found remains the Dec. 4 intent to sell Pennsylvania operations and Michigan retail; no buyer or price named.</li>
+          <li>Labor: no Teamsters Local 916 or Barry, IL item found.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="co">Premier Group / PCF</p>
+        <span class="tkr">Private · California</span>
+        <div class="status s-quiet">● No DCC or local-press item</div>
+        <ul>
+          <li>No DCC enforcement or licensing action and no Modesto/Stanislaus local-press item found in the window.</li>
+          <li>DCC records still list PCF of Ceres (C10-0001570) and PCF of Ceres 2 (C10-0001736) at 1442 Angie Ave, Modesto as active. A third-party tracker lists a Sept. 15, 2026 voluntary product recall at the licensee (not verified against the DCC recall database).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="co">Verano Holdings</p>
+        <span class="tkr">Cboe Canada: VRNO · OTCQX: VRNOF</span>
+        <div class="status s-quiet">● Quiet · no new release</div>
+        <ul>
+          <li>No new release in the window. Search surfaced no Verano item dated in the window; newest items found are Q3 results (Oct. 29), the $20M buyback (Apr. 30) and the $195M term loan (Mar. 2026).</li>
+          <li><span class="flagmark">⚠</span> MÜV remains among operators named in the Florida Attorney General's Dec. 2 marketing-claims suit, per prior desk reporting; no Verano response found.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="band">The Sector Tape · MSOS &amp; the MSO Complex</p>
+    <div class="docket">
+      <div>
+        <h2 class="hed" style="font-size:22px;margin-bottom:6px">A rebound after Tuesday's pullback</h2>
+        <div class="tablewrap"><table style="min-width:0">
+          <thead><tr><th>Measure</th><th>MSOS (NYSE Arca)</th></tr></thead>
+          <tbody>
+            <tr><td>Last price (Dec. 17, ~1:39 PM ET, intraday)</td><td class="date">$3.485</td></tr>
+            <tr><td>1-day (vs. Dec. 16 close of $3.41)</td><td class="date up">+2.20% (+$0.075)</td></tr>
+            <tr><td>vs. Dec. 4 close of $3.49</td><td class="date">−0.1%</td></tr>
+            <tr><td>Month-to-date (vs. Nov. 30 close of $3.43)</td><td class="date up">+1.6%</td></tr>
+            <tr><td>Volume (partial session) · day range</td><td class="date">962K · $3.410–$3.530</td></tr>
+            <tr><td>1-week</td><td class="date">not published by source</td></tr>
+          </tbody></table></div>
+        <p style="font-size:14px">Largest disclosed holdings are Trulieve (TRLV, ~16.3% plus ~13.1% swap), Curaleaf (CURA, ~10.7% plus ~7.5% swap) and Green Thumb (via swap, ~7.2%); much of the rest is derivatives collateral. Constituent-level 1-day and 1-week moves were not published by the quote source: market data for individual names is unavailable this run. Month-to-date and Dec. 4 comparisons are computed against this desk's prior published closes.</p>
+      </div>
+      <div class="nextbox">
+        <h4>Catalyst link</h4>
+        <p style="font-size:13px;margin:0">The ETF recovered Tuesday's loss ($3.39 to $3.41 at the Dec. 16 close, then higher intraday). No company-specific catalyst was found; positioning ahead of the Dec. 23 Aurora votes and the January Congress is the likelier driver.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="band">M&amp;A &amp; Financing Deal Tracker</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Deal</th><th>What</th><th>Status</th><th>Date</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><span class="deal">Organigram → Aurora Cannabis</span></td><td>Friendly arrangement valuing Aurora at about C$561M (C$7.80 per share, cash/stock election). ISS and Glass Lewis back it; Competition Bureau cleared. Close targeted January 2027.</td><td><span class="tag t-ann">Vote Dec 23</span></td><td class="date">Dec 10 '26</td><td><a href="https://finviz.com/news/432592/leading-independent-proxy-advisory-firms-iss-and-glass-lewis-recommend-shareholders-vote-for-organigram-and-aurora-transaction-organigram-receives-competition-bureau-clearance">Company release</a></td></tr>
+          <tr><td><span class="deal">Curaleaf → Aurora Cannabis (hostile)</span></td><td>Unsolicited bid rejected by Aurora's board; reported open to Jan. 25, 2027. Terms reported differently across sources.</td><td><span class="tag t-ann">Open</span></td><td class="date">Dec '26</td><td><a href="https://www.securities.io/curaleaf-keeps-aurora-bid-open-after-rival-organigram-deal/">Securities.io</a></td></tr>
+          <tr><td><span class="deal">Vireo Growth → Planet 13</span></td><td>All-stock merger; shareholder approval obtained Dec. 10 per prior desk reporting. Illinois and Florida regulatory approvals pending; none announced in the window.</td><td><span class="tag t-ann">Regulatory pending</span></td><td class="date">Dec 10 '26</td><td>SEC filings</td></tr>
+          <tr><td><span class="deal">Ascend — PA &amp; MI divestiture</span></td><td>Intent to sell all Pennsylvania operations and Michigan retail; no buyer or price disclosed.</td><td><span class="tag t-ann">No buyer</span></td><td class="date">Dec 4 '26</td><td>Company release</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="lab">Why it matters to PGP</span>
+      No new transaction surfaced today; Curaleaf's Dec. 4 extension keeps its bid open to Jan. 25, 2027. The Dec. 23 votes will show whether holders prefer a stock-and-cash Canadian combination to a U.S. MSO's bid. A named buyer for Ascend's PA/MI assets would give the first price read on non-core licenses from an exiting MSO.
+    </div>
+  </section>
+
+  <section>
+    <p class="band">The Rescheduling Docket</p>
+    <div class="docket">
+      <div>
+        <h2 class="hed" style="font-size:22px;margin-bottom:6px">Schedule I → III: broader decision still pending</h2>
+        <p class="dek" style="margin:0 0 14px">Medical and FDA-approved products are Schedule III; adult-use remains Schedule I and subject to 280E. A search this run found no new DEA or DOJ action.</p>
+        <ul class="timeline">
+          <li class="done"><span class="d">Apr 28, 2026</span> Partial final rule moves FDA-approved and state-licensed medical marijuana to Schedule III.</li>
+          <li class="done"><span class="d">Jun 29–Jul 15, 2026</span> DEA evidentiary hearing on broader rescheduling.</li>
+          <li class="done"><span class="d">Sep 29, 2026</span> Process halted pending a ruling on reopening the record (per prior desk reporting); a Sept. 2026 law-firm review notes D.C. Circuit challenges (SAM v. DOJ, filed May 4) add uncertainty.</li>
+          <li class="done"><span class="d">Dec 11, 2026</span> Federal hemp total-THC limit takes effect.</li>
+        </ul>
+      </div>
+      <div class="nextbox">
+        <h4>What's Next</h4>
+        <ol>
+          <li>Ruling on reopening the DEA record; no date announced.</li>
+          <li>Dec. 23 — Aurora/Organigram meetings.</li>
+          <li>January — new Congress revisits hemp.</li>
+        </ol>
+        <div class="callout" style="margin:14px 0 0;background:transparent;border-left-color:var(--pine)">
+          <span class="lab">Why it matters to PGP</span>
+          Adult-use 280E relief is still unrealized; carry it as upside, not base case.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="band">Industry Headlines</p>
+    <div class="twocol">
+      <div class="hl"><h3>Federal hemp THC limit in force; court points to Congress</h3><p>A Texas federal judge rejected the industry's emergency bid, writing that Congress is the likelier venue for relief. <span class="src"><a href="https://www.marijuanamoment.net/federal-hemp-thc-ban-takes-effect-after-congress-fails-to-act-and-judge-rejects-industrys-last-minute-bid-to-block-it/">Marijuana Moment</a></span></p></div>
+      <div class="hl"><h3>Aurora meetings set for Dec. 23</h3><p>Both boards and BAT support Organigram's deal; proxy deadline is Dec. 21. <span class="src"><a href="https://www.bnnbloomberg.ca/press-releases/2026/11/26/organigram-and-aurora-file-joint-management-information-circular-in-support-of-arrangement-agreement-to-establish-a-global-cannabis-leader/">BNN Bloomberg</a></span></p></div>
+      <div class="hl"><h3>Trulieve Q3: $230M revenue, 64% gross margin</h3><p>The company also reported final DEA registrations under the medical Schedule III order and its Delaware domestication. <span class="src"><a href="https://www.morningstar.com/news/pr-newswire/20261105fl89441/trulieve-reports-third-quarter-2026-results">PR Newswire</a></span></p></div>
+    </div>
+    <p style="font-size:13px;color:var(--ink-soft)">MSO watchlist (Green Thumb, Trulieve, Curaleaf, Cresco, AYR, Vireo, Jushi, TerrAscend, Cannabist, Glass House, Planet 13): no other material new item found in the window.</p>
+  </section>
+
+  <section>
+    <p class="band">Notable in the Past ~2 Weeks</p>
+    <ul class="notable">
+      <li><span class="dt">Dec 11</span><span><b>Federal hemp total-THC limit takes effect</b>; Texas court denies emergency relief.</span></li>
+      <li><span class="dt">Dec 10</span><span><b>ISS and Glass Lewis back Organigram–Aurora</b>; Competition Bureau clearance received.</span></li>
+      <li><span class="dt">Dec 10</span><span><b>Planet 13 holders approve Vireo merger</b>; regulatory approvals pending.</span></li>
+      <li><span class="dt">Dec 4</span><span><b>Ascend announces intent to sell PA operations and MI retail.</b></span></li>
+      <li><span class="dt">Dec 2</span><span><b>Florida AG marketing-claims suit</b> names operators including Verano's MÜV.</span></li>
+      <li><span class="dt">Dec 15</span><span><b>Curaleaf $500M 11.5% secured notes</b> refinance $457M maturing Dec. 15.</span></li>
+      <li><span class="dt">Dec 4</span><span><b>Curaleaf extends Aurora offer</b> to Jan. 25, 2027.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="band">Sources — Reviewed Today</p>
+    <ul class="sources">
+      <li><a href="https://stockanalysis.com/etf/msos/">StockAnalysis — MSOS quote</a> (Dec. 17 intraday quote, Dec. 16 close, holdings)</li>
+      <li><a href="https://www.marijuanamoment.net/federal-hemp-thc-ban-takes-effect-after-congress-fails-to-act-and-judge-rejects-industrys-last-minute-bid-to-block-it/">Marijuana Moment — hemp ban takes effect</a></li>
+      <li><a href="https://fastcompany.com/91656856/hemp-ban-here-industry-hoping-last-minute-deal-congress">Fast Company — hemp ban here</a></li>
+      <li><a href="https://finviz.com/news/432592/leading-independent-proxy-advisory-firms-iss-and-glass-lewis-recommend-shareholders-vote-for-organigram-and-aurora-transaction-organigram-receives-competition-bureau-clearance">Organigram/Aurora — proxy advisers and clearance release</a></li>
+      <li><a href="https://www.securities.io/curaleaf-keeps-aurora-bid-open-after-rival-organigram-deal/">Securities.io — Curaleaf keeps Aurora bid open</a></li>
+      <li><a href="https://www.morningstar.com/news/pr-newswire/20261105fl89441/trulieve-reports-third-quarter-2026-results">Trulieve Q3 2026 results</a></li>
+      <li><a href="https://real.cannabis.ca.gov/premises/pcf-of-ceres-modesto-c10-0001570">CA DCC — PCF of Ceres license record</a></li>
+      <li><a href="https://www.dea.gov/marijuana-rescheduling">DEA — marijuana rescheduling</a></li>
+      <li><a href="https://finviz.com/news/430322/curaleaf-announces-extension-of-its-offer-to-purchase-the-shares-of-aurora-cannabis">Curaleaf — extension of Aurora offer (Dec. 4)</a></li>
+      <li><a href="https://www.morganlewis.com/pubs/2026/09/high-time-for-a-change-post-dea-hearing-broader-marijuana-rescheduling-questions-remain">Morgan Lewis — post-DEA hearing rescheduling review</a></li>
+    </ul>
+  </section>
+
+  <div class="colophon">
+    <p><b>About this edition.</b> Compiled Dec. 17, 2026 from company-by-company searches, newswire and trade sources, a direct attempt at the Verano newsroom (HTTP 403), and a DCC license-record search. No new IR-page release was found for Ascend or Verano in the window. Items outside the ~24–48h window are dated and carried in the two-week section. Calendar items are scheduled events, not completed actions. Third-party news photographs are not reproduced.</p>
+    <p><b>Not investment advice.</b> Intelligence for the deal team only; verify pricing before client use.</p>
+    <p><b>The Cannabis Ledger</b> · PGP Capital Advisors · Deal-Desk Intelligence · Daily</p>
+  </div>
+</div>
+</body>
+</html>
