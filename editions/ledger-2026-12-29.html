@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cannabis Ledger — Tuesday, December 29, 2026</title>
+<style>
+  :root{
+    --paper:#f6f6f0; --paper-2:#efefe6; --panel:#eae9dd;
+    --ink:#16170f; --ink-soft:#474839; --ink-faint:#6d6e5d;
+    --hair:#cdcdbd; --rule:#16170f;
+    --pine:#1f4d2e; --pine-soft:#3c6b4a;
+    --gain:#1c7a48; --loss:#b0392c; --flag:#9a5b12;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14150d; --paper-2:#1b1c12; --panel:#202115;
+      --ink:#ecece0; --ink-soft:#b0b1a0; --ink-faint:#84856f;
+      --hair:#34362a; --rule:#4a4c3c;
+      --pine:#77b389; --pine-soft:#9ccaa9;
+      --gain:#54c088; --loss:#e28a79; --flag:#d0a24e;
+    }
+  }
+  :root[data-theme="dark"]{
+      --paper:#14150d; --paper-2:#1b1c12; --panel:#202115;
+      --ink:#ecece0; --ink-soft:#b0b1a0; --ink-faint:#84856f;
+      --hair:#34362a; --rule:#4a4c3c;
+      --pine:#77b389; --pine-soft:#9ccaa9;
+      --gain:#54c088; --loss:#e28a79; --flag:#d0a24e;
+  }
+  :root[data-theme="light"]{
+      --paper:#f6f6f0; --paper-2:#efefe6; --panel:#eae9dd;
+      --ink:#16170f; --ink-soft:#474839; --ink-faint:#6d6e5d;
+      --hair:#cdcdbd; --rule:#16170f;
+      --pine:#1f4d2e; --pine-soft:#3c6b4a;
+      --gain:#1c7a48; --loss:#b0392c; --flag:#9a5b12;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--ink)}
+  .sheet{
+    max-width:1120px;margin:0 auto;background:var(--paper);
+    padding:clamp(18px,4vw,54px) clamp(16px,4vw,56px) 40px;
+    font-family:var(--serif);line-height:1.5;
+  }
+  @media(min-width:820px){ .sheet{box-shadow:0 0 0 1px var(--hair)} }
+
+  /* ---------- Masthead ---------- */
+  .flag-top{display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);padding-bottom:8px;gap:12px;flex-wrap:wrap}
+  .flag-top .edt{color:var(--pine);font-weight:700}
+  .rule-2{border:0;border-top:3px double var(--rule);margin:0}
+  .rule-1{border:0;border-top:1px solid var(--rule);margin:0}
+  .hair{border:0;border-top:1px solid var(--hair);margin:0}
+  .nameplate{display:flex;align-items:center;justify-content:center;gap:18px;
+    padding:14px 0 6px;text-align:center}
+  .nameplate svg{flex:none}
+  .nameplate h1{font-size:clamp(34px,7vw,68px);line-height:.92;margin:0;
+    font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+  .nameplate .kicker{display:block;font-family:var(--sans);font-weight:700;
+    font-size:clamp(9px,1.5vw,12px);letter-spacing:.34em;color:var(--pine);
+    text-transform:uppercase;margin-bottom:6px}
+  .folio{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-soft);padding:7px 2px;flex-wrap:wrap}
+  .folio b{color:var(--ink)}
+
+  /* ---------- Structure ---------- */
+  section{margin-top:26px}
+  .band{font-family:var(--sans);text-transform:uppercase;letter-spacing:.18em;
+    font-size:12px;font-weight:700;color:var(--pine);
+    display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .band::after{content:"";flex:1;border-top:1px solid var(--hair)}
+  h2.hed{font-family:var(--serif);font-weight:700;text-wrap:balance;margin:0}
+  .dek{color:var(--ink-soft);font-style:italic}
+  .byline{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ---------- Lead ---------- */
+  .lead{display:grid;grid-template-columns:1fr;gap:26px}
+  @media(min-width:860px){.lead{grid-template-columns:1.9fr 1fr;gap:34px}}
+  .lead-main h2{font-size:clamp(26px,4.4vw,42px);line-height:1.04}
+  .lead-main .sub{font-size:clamp(15px,2vw,18px);margin:.5em 0 0;color:var(--ink-soft);font-style:italic}
+  .drop::first-letter{float:left;font-size:3.6em;line-height:.72;padding:6px 10px 0 0;
+    font-weight:700;color:var(--pine)}
+  .lead-main p{margin:.85em 0}
+  .rail{border-top:2px solid var(--rule);padding-top:10px}
+  .rail h3{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    margin:0 0 10px;color:var(--ink)}
+  .tape{display:flex;flex-direction:column;gap:0}
+  .tape .row{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair);
+    font-family:var(--sans);font-size:12.5px}
+  .tape .tk{font-family:var(--mono);font-weight:700;color:var(--pine);flex:none;min-width:58px;
+    font-variant-numeric:tabular-nums}
+  .tape .st{color:var(--ink-soft)}
+  .pill{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;padding:2px 7px;border-radius:2px;border:1px solid currentColor}
+  .up{color:var(--gain)} .down{color:var(--loss)} .watch{color:var(--flag)}
+
+  .callout{background:var(--panel);border-left:3px solid var(--pine);
+    padding:12px 16px;margin:16px 0;font-size:14px}
+  .callout .lab{font-family:var(--sans);font-weight:700;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--pine);display:block;margin-bottom:4px}
+
+  /* ---------- Priority cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:1px;background:var(--hair);
+    border:1px solid var(--hair)}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--paper);padding:16px 16px 18px}
+  .card .co{font-family:var(--serif);font-size:20px;font-weight:700;margin:0;line-height:1.1}
+  .card .tkr{font-family:var(--mono);font-size:12px;color:var(--pine);font-weight:700}
+  .card .status{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;margin:8px 0 10px;display:inline-block}
+  .s-quiet{color:var(--ink-faint)} .s-live{color:var(--flag)}
+  .card ul{margin:6px 0 0;padding-left:16px;font-size:13px}
+  .card li{margin:6px 0}
+  .card .cal{font-family:var(--sans);font-size:11px;color:var(--ink-soft);margin-top:12px;
+    border-top:1px solid var(--hair);padding-top:8px}
+  .flagmark{color:var(--flag);font-weight:700}
+
+  /* ---------- Deal tracker ---------- */
+  .tablewrap{overflow-x:auto;border:1px solid var(--hair)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+  thead th{background:var(--panel);font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:2px solid var(--rule);color:var(--ink)}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td .deal{font-weight:700}
+  td.date{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums}
+  .tag{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 6px;border-radius:2px;white-space:nowrap}
+  .t-close{background:rgba(28,122,72,.14);color:var(--gain)}
+  .t-ann{background:rgba(154,91,18,.16);color:var(--flag)}
+  .t-court{background:rgba(176,57,44,.14);color:var(--loss)}
+
+  /* ---------- Docket timeline ---------- */
+  .docket{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:820px){.docket{grid-template-columns:1.3fr 1fr}}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+  .timeline li{position:relative;padding:0 0 16px 20px;font-size:13.5px}
+  .timeline li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;
+    border-radius:50%;background:var(--paper);border:2px solid var(--pine)}
+  .timeline li.done::before{background:var(--pine)}
+  .timeline .d{font-family:var(--mono);font-size:11.5px;color:var(--pine);font-weight:700;
+    display:block;letter-spacing:.02em}
+  .nextbox{background:var(--panel);padding:16px;align-self:start}
+  .nextbox h4{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    margin:0 0 10px;color:var(--pine)}
+  .nextbox ol{margin:0;padding-left:18px;font-size:13px}
+  .nextbox li{margin:7px 0}
+
+  /* ---------- Headlines / two-col ---------- */
+  .twocol{columns:2;column-gap:34px;column-rule:1px solid var(--hair)}
+  @media(max-width:640px){.twocol{columns:1}}
+  .hl{break-inside:avoid;margin:0 0 15px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+  .hl h3{font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 4px;line-height:1.18}
+  .hl p{margin:0;font-size:13px;color:var(--ink-soft)}
+  .hl .src{font-family:var(--sans);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--pine);font-weight:700}
+
+  /* ---------- Notable ---------- */
+  .notable{list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr;gap:0}
+  .notable li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair);
+    font-size:14px}
+  .notable .dt{font-family:var(--mono);font-size:11px;color:var(--pine);font-weight:700;flex:none;
+    min-width:52px;font-variant-numeric:tabular-nums}
+
+  /* ---------- Sources / colophon ---------- */
+  .sources{font-family:var(--sans);font-size:12px;color:var(--ink-soft);line-height:1.7}
+  .sources a{color:var(--pine)}
+  .sources li{margin:4px 0}
+  a{color:var(--pine);text-decoration:none;border-bottom:1px solid var(--hair)}
+  a:hover{border-bottom-color:var(--pine)}
+  a:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+  .colophon{margin-top:30px;border-top:3px double var(--rule);padding-top:14px;
+    font-family:var(--sans);font-size:11px;color:var(--ink-faint);line-height:1.7}
+  .colophon b{color:var(--ink-soft)}
+  /* ---------- Print / PDF: external-ready, controlled page breaks ---------- */
+  @media print{
+    :root{
+      --paper:#fff; --paper-2:#f3f3ea; --panel:#f0efe6;
+      --ink:#14150d; --ink-soft:#45463a; --ink-faint:#6b6c5b;
+      --hair:#c7c7b8; --rule:#14150d;
+      --pine:#1c4a2b; --pine-soft:#3a6748;
+      --gain:#1a7346; --loss:#a8362a; --flag:#8f5410;
+    }
+    @page{ size:Letter; margin:0.55in; }
+    body{ background:#fff; }
+    .sheet{ box-shadow:none; max-width:none; padding:0; }
+    /* keep headings attached to their content */
+    .band,h1,h2,h3,h4{ break-after:avoid; page-break-after:avoid; }
+    .nameplate,.folio{ break-inside:avoid; }
+    /* never split these mid-element across a page */
+    .card,.callout,.hl,.nextbox,.notable li,.timeline li,.tape .row,.colophon{
+      break-inside:avoid; page-break-inside:avoid; }
+    /* keep whole bordered boxes together — move to next page rather than split */
+    .rail,.tablewrap,.docket>div{ break-inside:avoid; page-break-inside:avoid; }
+    section{ break-inside:auto; }
+    /* stack multi-column layouts so nothing straddles a page edge */
+    .lead,.docket{ display:block; }
+    .lead-main{ margin-bottom:16px; }
+    .rail{ border-top:2px solid var(--rule); margin-top:14px; padding-top:10px; }
+    .cards{ display:block; border:0; background:transparent; }
+    .cards .card{ border:1px solid var(--hair); margin-bottom:9px; }
+    .twocol{ columns:1; }
+    /* tables: repeat header, keep rows intact */
+    table{ break-inside:auto; }
+    thead{ display:table-header-group; }
+    tr{ break-inside:avoid; page-break-inside:avoid; }
+    .tablewrap{ overflow:visible; }
+    a{ border-bottom:0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="flag-top"><span>Deal-Desk Intelligence</span><span class="edt">★ Daily Edition ★</span><span>Cannabis &amp; Hemp Capital Markets</span></div>
+<hr class="rule-1">
+<div class="nameplate"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+      <g fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M26 47 V27"/>
+        <path d="M26 27 C26 14 20 7 12 4 C15 13 17 20 26 27"/>
+        <path d="M26 27 C26 14 32 7 40 4 C37 13 35 20 26 27"/>
+        <path d="M26 30 C24 20 16 15 6 15 C10 24 15 29 26 30"/>
+        <path d="M26 30 C28 20 36 15 46 15 C42 24 37 29 26 30"/>
+        <path d="M26 33 C25 27 19 24 11 25 C15 31 19 33 26 33"/>
+        <path d="M26 33 C27 27 33 24 41 25 C37 31 33 33 26 33"/>
+      </g>
+    </svg><div><span class="kicker">PGP Capital Advisors</span><h1>The Cannabis Ledger</h1></div></div>
+<hr class="rule-2">
+<div class="folio"><span>Vol. I &nbsp;·&nbsp; Daily</span><span><b>Tuesday, December 29, 2026</b></span><span>Prepared for the Deal Team</span></div>
+<hr class="rule-1">
+<section class="lead"><div class="lead-main"><p class="byline">Page One · Deal Watch</p>
+<h2 class="hed">Aurora’s Election Window Closes Wednesday as the Sector Steadies</h2>
+<p class="sub">MSOS added 1.1% to $2.26, a small move against a 36% slide since Dec. 17. Trulieve announced an exclusive Florida brand partnership.</p>
+<p class="drop">Aurora shareholders have until Wednesday, Dec. 30, at 5 p.m. Toronto time to <a href="https://www.businesswire.com/news/home/20261223920821/en/Aurora-Shareholders-Approve-Arrangement-with-Organigram-Election-Deadline-Set-for-December-30-2026">choose cash, Organigram shares or a mix</a> under the friendly deal; brokers may set earlier cutoffs. Holders who make no valid election are deemed to take the mix. <a href="https://www.sec.gov/Archives/edgar/data/0001756770/000110465926134815/tm2631230d5_ex99-1.htm">Curaleaf’s hostile offer</a> of US$1.00 plus 0.4013 of a share was worth about US$2.47 per Aurora share at CURLF’s delayed US$3.66 quote. Aurora <a href="https://stockanalysis.com/stocks/acb/history/">closed at US$4.13</a>, about 67% above that figure (our calculations).</p>
+<p>Among priority names, Ascend and Verano showed no new release, and no item surfaced for Premier/PCF. Trulieve’s <a href="https://investors.trulieve.com/2026-12-29-Trulieve-Announces-Exclusive-Partnership-with-Tikun-Olam-in-Florida">Tikun Olam partnership</a> was the day’s clearest watchlist announcement. Sweeps found no new U.S. plant-touching acquisition or debt raise dated Dec. 28–29.</p>
+<div class="callout"><span class="lab">Why it matters to PGP</span>A stock-funded hostile bid loses force as the bidder’s shares fall. In live mandates, test what a 10%–20% move in acquirer stock does to headline value, and negotiate cash floors, collars or walk rights before signing.</div></div>
+<aside class="rail"><h3>On the Tape · Dec. 29</h3><div class="tape">
+<div class="row"><span class="tk">MSOS</span><span class="st">$2.26, +1.1% <span class="pill down">−34% MTD</span></span></div>
+<div class="row"><span class="tk">VRNO</span><span class="st">$1.80, +4.7% <span class="pill down">−57% MTD</span></span></div>
+<div class="row"><span class="tk">AAWH</span><span class="st">$0.15, −4.8% <span class="pill down">~−53% MTD</span></span></div>
+<div class="row"><span class="tk">TRLV</span><span class="st">$8.14, +2.2% <span class="pill watch">New partner</span></span></div>
+<div class="row"><span class="tk">ACB</span><span class="st">Elect by Dec. 30 <span class="pill watch">Court Jan. 4</span></span></div>
+</div></aside></section>
+<section><p class="band">Today’s Roundup · Priority Coverage</p><div class="cards">
+<div class="card"><p class="co">Ascend Wellness</p><span class="tkr">CSE: AAWH.U · OTCQX: AAWH</span><div class="status s-live">● ⚠ Stock ~−53% this month</div><ul>
+<li><span class="flagmark">⚠ Stock.</span> AAWH <a href="https://stockanalysis.com/quote/otc/AAWH/history/">last showed $0.15</a>, down 4.8% on the day and well below its $0.27 close on Dec. 17.</li>
+<li>No new release in the window. The newest on <a href="https://www.prnewswire.com/news/ascend-wellness-holdings,-inc./">PR Newswire</a> is the <a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-repurchases-approximately-5-6-of-shares-outstanding-under-new-share-buyback-program-302971258.html">Dec. 17 repurchase</a> of about 5.6% of shares; the IR site returned HTTP 403.</li>
+<li>Labor: no new Teamsters Local 916 strike, contract or grievance item found since the <a href="https://teamster.org/2026/07/ascend-wellness-teamsters-win-biggest-cannabis-strike-in-u-s-history/">July ratification</a>.</li>
+<li>No buyer announced for the <a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-sharpens-focus-on-core-markets-with-announcement-of-intent-to-sell-pennsylvania-assets-and-michigan-retail-302958322.html">Pennsylvania assets and Michigan retail</a>. No reverse-split execution or uplisting release found.</li></ul></div>
+<div class="card"><p class="co">Premier Group / PCF</p><span class="tkr">Private · California</span><div class="status s-quiet">● No news in window</div><ul>
+<li>No DCC action or local-press item found in the window for the group, PCF or its sister stores.</li>
+<li>The newest item on the <a href="https://www.cannabis.ca.gov/about-us/announcements/">DCC announcements page</a> is a Dec. 14 operation in Riverside County. Nothing listed there mentions Stanislaus, Modesto, Ceres, Turlock, Tracy or Santa Cruz.</li></ul></div>
+<div class="card"><p class="co">Verano Holdings</p><span class="tkr">Cboe Canada: VRNO · OTC: VRNO</span><div class="status s-live">● ⚠ Stock −57% this month</div><ul>
+<li><span class="flagmark">⚠ Stock.</span> VRNO <a href="https://stockanalysis.com/quote/otc/VRNO/history/">last showed $1.80</a>, up 4.7% on the day, against $4.08 on Dec. 17.</li>
+<li>No new release. The newest on <a href="https://www.stocktitan.net/news/VRNO/">StockTitan’s Verano page</a> is dated Dec. 2; the IR site returned HTTP 403.</li>
+<li>Searches found no new debt, M&amp;A, labor or leadership item, and no ruling in the Florida Attorney General’s <a href="https://mjbizdaily.com/news/florida-sues-6-medical-marijuana-companies-over-alleged-deceptive-marketing/619472/">marketing suit</a>, which names Verano.</li></ul></div></div></section>
+<section><p class="band">Sector Tape · MSOS &amp; Constituents</p><h2 class="hed" style="font-size:22px;margin-bottom:8px">A modest bounce in the ETF, with single names split</h2><div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Company</th><th>Last</th><th>1-Day</th><th>1-Week</th><th>MTD</th></tr></thead><tbody>
+<tr><td><span class="deal">MSOS</span></td><td>Sector ETF</td><td class="date">$2.26</td><td class="date up">+1.1%</td><td class="date down">−1.3%</td><td class="date down">−34.1%</td></tr>
+<tr><td><span class="deal">VRNO</span></td><td>Verano (OTC)</td><td class="date">$1.80</td><td class="date up">+4.7%</td><td class="date down">−2.7%</td><td class="date down">−57.3%</td></tr>
+<tr><td><span class="deal">GTBIF</span></td><td>Green Thumb (OTC)</td><td class="date">$3.93</td><td class="date up">+3.1%</td><td class="date down">−0.5%</td><td class="date down">−38.1%</td></tr>
+<tr><td><span class="deal">TRLV</span></td><td>Trulieve (NYSE)</td><td class="date">$8.14</td><td class="date up">+2.2%</td><td class="date up">+0.5%</td><td class="date down">−11.3%</td></tr>
+<tr><td><span class="deal">JUSH</span></td><td>Jushi (CSE, delayed)</td><td class="date">C$0.33</td><td class="date up">+1.6%</td><td class="date down">~−10%</td><td class="date down">~−46%</td></tr>
+<tr><td><span class="deal">GLAS</span></td><td>Glass House (NYSE)</td><td class="date">$1.19</td><td class="date down">−0.8%</td><td class="date down">−2.5%</td><td class="date up">+0.8%*</td></tr>
+<tr><td><span class="deal">VREOF</span></td><td>Vireo Growth (OTC)</td><td class="date">$4.69</td><td class="date down">−1.5%</td><td class="date down">−1.5%</td><td class="date down">−15.8%</td></tr>
+<tr><td><span class="deal">CURLF</span></td><td>Curaleaf (OTC)</td><td class="date">$3.66</td><td class="date down">−1.9%</td><td class="date down">−8.5%</td><td class="date down">−48.8%</td></tr>
+<tr><td><span class="deal">CRLBF</span></td><td>Cresco Labs (OTC)</td><td class="date">$0.25</td><td class="date down">−2.9%</td><td class="date up">~+1%</td><td class="date down">~−40%</td></tr>
+<tr><td><span class="deal">AAWH</span></td><td>Ascend (OTC)</td><td class="date">$0.15</td><td class="date down">−4.8%</td><td class="date up">~+15%</td><td class="date down">~−53%</td></tr>
+<tr><td><span class="deal">TSNDF</span></td><td>TerrAscend (OTC)</td><td class="date">$0.22</td><td class="date down">−8.1%</td><td class="date">~0%</td><td class="date down">~−46%</td></tr>
+</tbody></table></div><p style="font-size:13px"><b>MSOS volume:</b> 4,080,037, against 3,696,863 on Dec. 28 and about 40.0M on Dec. 18. <b>Leaders:</b> VRNO +4.7%, GTBIF +3.1%, TRLV +2.2%. <b>Laggards:</b> TSNDF −8.1%, AAWH −4.8%, CRLBF −2.9%. 1-week compares with the Dec. 22 close; month-to-date with Nov. 30. OTC and CSE figures are delayed quotes stamped before 4 p.m. ET and may differ from final closes. “~” marks moves computed from rounded prices or compounded daily changes. *The Glass House data showed a doubling on Dec. 1. AYR: market data unavailable this run. Sources: <a href="https://stockanalysis.com/etf/msos/history/">MSOS</a> · <a href="https://stockanalysis.com/quote/otc/VRNO/history/">VRNO</a> · <a href="https://stockanalysis.com/quote/otc/GTBIF/history/">GTBIF</a> · <a href="https://stockanalysis.com/stocks/trlv/history/">TRLV</a> · <a href="https://stockanalysis.com/quote/cse/JUSH/history/">JUSH</a> · <a href="https://stockanalysis.com/stocks/glas/history/">GLAS</a> · <a href="https://stockanalysis.com/quote/otc/VREOF/history/">VREOF</a> · <a href="https://stockanalysis.com/quote/otc/CURLF/history/">CURLF</a> · <a href="https://stockanalysis.com/quote/otc/CRLBF/history/">CRLBF</a> · <a href="https://stockanalysis.com/quote/otc/AAWH/history/">AAWH</a> · <a href="https://stockanalysis.com/quote/otc/TSNDF/history/">TSNDF</a>.</p>
+<p style="font-size:14px"><b>Catalyst link:</b> we found no new sector-wide catalyst today. The Dec. 18 recommendation against broader rescheduling still frames the month’s losses; Trulieve’s partnership is company-specific, and we cannot attribute its 2.2% gain to it.</p></section>
+<section><p class="band">M&amp;A &amp; Financing Deal Tracker</p><div class="tablewrap"><table><thead><tr><th>Deal</th><th>What</th><th>Status</th><th>Date</th><th>Source</th></tr></thead><tbody>
+<tr><td><span class="deal">Organigram → Aurora (friendly)</span></td><td>C$7.80 cash, 5.8626 Organigram shares, or a mix, per Aurora share, subject to proration. Both shareholder approvals obtained. Election deadline Dec. 30.</td><td><span class="tag t-ann">Court Jan 4</span></td><td class="date">Dec 23 ’26</td><td><a href="https://www.businesswire.com/news/home/20261223920821/en/Aurora-Shareholders-Approve-Arrangement-with-Organigram-Election-Deadline-Set-for-December-30-2026">Aurora</a> · <a href="https://www.businesswire.com/news/home/20261223810040/en/Organigram-Announces-Shareholder-Approval-of-its-Acquisition-of-Aurora-Cannabis">Organigram</a></td></tr>
+<tr><td><span class="deal">Curaleaf → Aurora (hostile)</span></td><td>US$1.00 cash plus 0.4013 Curaleaf share; about US$2.47 at Tuesday’s delayed quote (our calculation).</td><td><span class="tag t-ann">Open to Jan 25</span></td><td class="date">Dec 4 ’26</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001756770/000110465926134815/tm2631230d5_ex99-1.htm">SEC notice</a></td></tr>
+<tr><td><span class="deal">Trulieve + Tikun Olam</span></td><td>Exclusive Florida partnership; N1 Max tincture sold only at Trulieve. A commercial agreement, not M&amp;A; no financial terms seen.</td><td><span class="tag t-close">Announced</span></td><td class="date">Dec 29 ’26</td><td><a href="https://investors.trulieve.com/2026-12-29-Trulieve-Announces-Exclusive-Partnership-with-Tikun-Olam-in-Florida">Trulieve IR</a></td></tr>
+<tr><td><span class="deal">Ascend block repurchase</span></td><td>11,363,044 shares (about 5.6%) bought privately from one holder.</td><td><span class="tag t-close">Announced done</span></td><td class="date">Dec 17 ’26</td><td><a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-repurchases-approximately-5-6-of-shares-outstanding-under-new-share-buyback-program-302971258.html">PR Newswire</a></td></tr>
+<tr><td><span class="deal">Jushi registered direct</span></td><td>About US$14.6M of units at US$0.42 (share plus half warrant); no separate closing release found.</td><td><span class="tag t-ann">Priced</span></td><td class="date">Dec 16 ’26</td><td><a href="https://ir.jushico.com/news-events/press-releases">Jushi IR</a></td></tr>
+<tr><td><span class="deal">Vireo → Planet 13</span></td><td>All-stock acquisition completed.</td><td><span class="tag t-close">Closed</span></td><td class="date">Dec 14 ’26</td><td><a href="https://www.globenewswire.com/news-release/2026/12/14/3421032/0/en/vireo-growth-inc-completes-acquisition-of-planet-13-holdings-inc.html">GlobeNewswire</a></td></tr>
+<tr><td><span class="deal">Curaleaf — Treevana option (Georgia)</span></td><td>Option on up to 100% of a medical licensee; $60M total, $20M cash at closing.</td><td><span class="tag t-ann">Option</span></td><td class="date">Dec 10 ’26</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001756770/000162828026078875/curlf-20261210.htm">SEC 8-K</a></td></tr>
+<tr><td><span class="deal">Ascend — PA &amp; MI divestiture</span></td><td>Intent to sell Pennsylvania operations and Michigan retail; no buyer or price.</td><td><span class="tag t-ann">No buyer</span></td><td class="date">Dec 4 ’26</td><td><a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-sharpens-focus-on-core-markets-with-announcement-of-intent-to-sell-pennsylvania-assets-and-michigan-retail-302958322.html">PR Newswire</a></td></tr>
+<tr><td><span class="deal">AYR → Wana Brands</span></td><td>Successor AYR agreed to buy the edibles brand from Canopy USA; price undisclosed.</td><td><span class="tag t-ann">Pending</span></td><td class="date">Nov 30 ’26</td><td><a href="https://mjbizdaily.com/news/cannabis-mso-ayr-wellness-to-acquire-edibles-maker-wana-brands/619418/">MJBizDaily</a></td></tr>
+<tr><td><span class="deal">Jushi — Illinois facility</span></td><td>Cultivation and processing facility for $6.5M cash; close expected Q1 2027.</td><td><span class="tag t-ann">Pending</span></td><td class="date">Nov 24 ’26</td><td><a href="https://www.cannabisbusinesstimes.com/finance/news/16579221/jushi-holdings-provides-business-updates-on-illinois-acquisition-virginia-cultivation-financing">CBT</a></td></tr>
+<tr><td><span class="deal">Ascend ← Ohio Patient Access</span></td><td>$35.5M cash for five dispensaries and a cultivation site; no closing found.</td><td><span class="tag t-ann">Pending</span></td><td class="date">Standing</td><td><a href="https://www.citybiz.co/article/307371/awh-to-acquire-ohio-patient-access/">citybiz</a></td></tr>
+</tbody></table></div><div class="callout"><span class="lab">Why it matters to PGP</span>With year-end two days out, the tracker’s open items are the pipeline to watch in Q1: Aurora’s court hearing, Ascend’s unsold assets and Jushi’s Illinois close. Ascend’s Pennsylvania and Michigan package is the clearest U.S. buy-side opening on this list.</div></section>
+<section><p class="band">The Rescheduling Docket</p><div class="docket"><div><h2 class="hed" style="font-size:22px;margin-bottom:6px">Exceptions clock runs while states handle DEA registration</h2><p class="dek" style="margin:0 0 14px">State-licensed medical and FDA-approved products are in Schedule III. Other marijuana remains in Schedule I pending a final decision.</p><ul class="timeline">
+<li class="done"><span class="d">Apr 2026</span> FDA-approved and state-licensed medical marijuana moved to Schedule III.</li>
+<li class="done"><span class="d">Jun 29–Jul 15, 2026</span> DEA evidentiary hearing on broader rescheduling.</li>
+<li class="done"><span class="d">Dec 18, 2026</span> ALJ <a href="https://norml.org/blog/2026/12/18/dea-judge-rejects-hhs-recommendation-to-reclassify-botanical-cannabis-to-schedule-iii/">recommends</a> non-medical marijuana stay in Schedule I.</li>
+<li class="done"><span class="d">Dec 22, 2026</span> DEA’s hold on <a href="https://www.marijuanamoment.net/dea-wont-approve-any-california-medical-marijuana-businesses-for-rescheduling-protections-unless-state-addresses-its-concerns-officials-say/">California medical applicants</a> is reported.</li>
+<li class="done"><span class="d">Dec 29, 2026</span> Mississippi’s stance is <a href="https://www.marijuanamoment.net/lack-of-federal-dea-registration-wont-trigger-state-action-against-medical-marijuana-businesses-mississippi-officials-say/">reported</a>: no state action solely for lacking a DEA application.</li>
+<li><span class="d">~Jan 7, 2027</span> Exceptions to the recommendation due, unless extended.</li>
+<li><span class="d">Jan 12, 2027 or later</span> Record can go to Administrator Terrance Cole.</li>
+<li><span class="d">No set date</span> Final decision by the Administrator; appeal is possible.</li>
+</ul></div><div class="nextbox"><h4>What’s Next</h4><ol><li>Watch for exceptions and any extension request. Cole may adopt, reject or modify the recommendation. <a href="https://www.foxrothschild.com/publications/dea-judge-wants-adult-use-marijuana-to-stay-in-schedule-i">Fox Rothschild</a></li><li>Mixed medical/adult-use operators have until Jan. 31, 2027 to separate a medical business for 2026 relief. <a href="https://www.marijuanamoment.net/irs-issues-marijuana-tax-guidance-under-rescheduling-giving-medical-businesses-relief-for-all-of-2026-but-not-past-years/">Marijuana Moment</a></li><li>Litigation over the DEA rules continues in the D.C. Circuit, which lifted its pause and agreed to expedite. <a href="https://www.marijuanamoment.net/lack-of-federal-dea-registration-wont-trigger-state-action-against-medical-marijuana-businesses-mississippi-officials-say/">Marijuana Moment</a></li></ol><div class="callout" style="margin:14px 0 0;background:transparent"><span class="lab">Why it matters to PGP</span>State tolerance is not federal registration. In diligence, confirm each medical licensee’s DEA application date and status; a missed window has already led one Mississippi business to halt sales.</div></div></div></section>
+<section><p class="band">Industry Headlines</p><div class="twocol">
+<div class="hl"><h3>Mississippi won’t penalize non-registrants</h3><p>Health officials will not start state enforcement solely because a medical business has not applied to DEA. Kind Life, which filed after the timely window, has halted sales and cut some jobs. <a href="https://www.marijuanamoment.net/lack-of-federal-dea-registration-wont-trigger-state-action-against-medical-marijuana-businesses-mississippi-officials-say/">Marijuana Moment · Dec. 29</a></p></div>
+<div class="hl"><h3>Trulieve adds an Israeli medical brand</h3><p>The exclusive Florida arrangement launches with N1 Max, a 15:1 CBD-to-THC tincture from Tikun Olam. <a href="https://investors.trulieve.com/2026-12-29-Trulieve-Announces-Exclusive-Partnership-with-Tikun-Olam-in-Florida">Trulieve IR · Dec. 29</a></p></div>
+<div class="hl"><h3>Massachusetts negotiators agree on veteran access</h3><p>A budget compromise would let VA-documented veterans register without a doctor’s certification and add PTSD, chronic pain and opioid use disorder. Both chambers and the governor still must act. <a href="https://www.marijuanamoment.net/massachusetts-lawmakers-reach-deal-on-bill-to-let-military-veterans-get-medical-marijuana-without-a-doctors-recommendation-and-add-new-qualifying-conditions/">Marijuana Moment · Dec. 29</a></p></div>
+<div class="hl"><h3>New York tax-split bill drafted</h3><p>Assemblymember Brian Maher would move local cannabis tax distribution to the state tax department. The bill is not yet filed. <a href="https://www.marijuanamoment.net/new-york-lawmakers-bill-aims-to-fix-local-marijuana-tax-payments-after-comptroller-warns-of-discrepancies-and-confusion/">Marijuana Moment · Dec. 29</a></p></div>
+<div class="hl"><h3>FDA: hemp-ban records may take until 2028</h3><p>The estimate came in a Texas lawsuit brought by an advocacy group. <a href="https://www.marijuanamoment.net/fda-says-it-could-take-until-2028-to-release-records-about-federal-hemp-thc-ban-new-filing-in-industry-lawsuit-shows/">Marijuana Moment · Dec. 28</a></p></div>
+<div class="hl"><h3>TerrAscend: separation question stays open</h3><p>A third-party analysis notes no company update on separating a medical business, and cites a US$163.5M uncertain-tax-position liability at Sept. 30. <a href="https://www.streetwisereports.com/article/2026/12/28/one-cannabis-companys-cash-flow-potential-amid-the-nationwide-hemp-ban.html">Streetwise Reports · Dec. 28</a></p></div>
+<div class="hl"><h3>Green Thumb reaches Nassau County, Florida</h3><p>RISE announced its first store in the county, in Yulee. <a href="https://www.stocktitan.net/news/GTBIF/rise-dispensary-opens-first-nassau-county-location-in-yulee-bringing-6gknhieipn0z.html">StockTitan · Dec. 28</a></p></div>
+<div class="hl"><h3>Watchlist: otherwise quiet</h3><p>Newest releases seen: Curaleaf Dec. 16 (<a href="https://ir.curaleaf.com/press-releases">IR</a>), Jushi Dec. 16 (<a href="https://ir.jushico.com/news-events/press-releases">IR</a>), Vireo Dec. 22 (<a href="https://www.stocktitan.net/news/VREOF/">StockTitan</a>), Glass House Nov. 16 on its <a href="https://glasshousebrands.com/">site</a> (a Dec. 9 release ran on the wires), Cresco Nov. 6 (<a href="https://www.stocktitan.net/news/CRLBF/">StockTitan</a>; its IR list did not load), TerrAscend Nov. 5 (<a href="https://ir.terrascend.com/">IR</a>), AYR Oct. 1 (<a href="https://ir.ayrwellness.com/">IR</a>). Green Thumb’s IR page returned HTTP 403, so we used <a href="https://www.stocktitan.net/news/GTBIF/">StockTitan</a>. No new Cannabist or Cansortium item found. Planet 13 is now part of Vireo. </p></div>
+</div></section>
+<section><p class="band">Notable in the Past ~2 Weeks</p><ul class="notable">
+<li><span class="dt">Dec 23</span><span><b>Aurora and Organigram holders approve</b> their deal; court hearing Jan. 4. <a href="https://www.businesswire.com/news/home/20261223810040/en/Organigram-Announces-Shareholder-Approval-of-its-Acquisition-of-Aurora-Cannabis">Source</a></span></li>
+<li><span class="dt">Dec 23</span><span><b>Farm Bill signed</b> with hemp crop changes; product THC limit stays. <a href="https://www.marijuanamoment.net/trump-signs-farm-bill-changing-hemp-crop-rules-as-industry-group-pledges-to-push-congress-for-technical-fix-to-drafting-error/">Source</a></span></li>
+<li><span class="dt">Dec 22</span><span><b>DEA holds California medical applicants</b> over state-rule concerns. <a href="https://www.marijuanamoment.net/dea-wont-approve-any-california-medical-marijuana-businesses-for-rescheduling-protections-unless-state-addresses-its-concerns-officials-say/">Source</a></span></li>
+<li><span class="dt">Dec 18</span><span><b>DEA judge recommends</b> keeping non-medical marijuana in Schedule I; MSOS fell 25%. <a href="https://norml.org/blog/2026/12/18/dea-judge-rejects-hhs-recommendation-to-reclassify-botanical-cannabis-to-schedule-iii/">Source</a></span></li>
+<li><span class="dt">Dec 18</span><span><b>IRS grants medical operators</b> 280E relief for the 2026 transition year. <a href="https://www.marijuanamoment.net/irs-issues-marijuana-tax-guidance-under-rescheduling-giving-medical-businesses-relief-for-all-of-2026-but-not-past-years/">Source</a></span></li>
+<li><span class="dt">Dec 17</span><span><b>Ascend repurchases about 5.6%</b> of its shares from one holder. <a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-repurchases-approximately-5-6-of-shares-outstanding-under-new-share-buyback-program-302971258.html">Source</a></span></li>
+<li><span class="dt">Dec 16</span><span><b>Jushi prices a US$14.6M</b> registered direct offering. <a href="https://ir.jushico.com/news-events/press-releases">Source</a></span></li>
+</ul></section>
+<section><p class="band">Sources</p><ul class="sources">
+<li><a href="https://www.businesswire.com/news/home/20261223920821/en/Aurora-Shareholders-Approve-Arrangement-with-Organigram-Election-Deadline-Set-for-December-30-2026">Business Wire — Aurora vote and election deadline</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/0001756770/000110465926134815/tm2631230d5_ex99-1.htm">SEC — Curaleaf offer extension</a></li>
+<li><a href="https://stockanalysis.com/stocks/acb/history/">stockanalysis.com — ACB</a></li>
+<li><a href="https://investors.trulieve.com/2026-12-29-Trulieve-Announces-Exclusive-Partnership-with-Tikun-Olam-in-Florida">Trulieve IR — Tikun Olam partnership</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/AAWH/history/">stockanalysis.com — AAWH</a></li>
+<li><a href="https://www.prnewswire.com/news/ascend-wellness-holdings,-inc./">PR Newswire — Ascend release list</a></li>
+<li><a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-repurchases-approximately-5-6-of-shares-outstanding-under-new-share-buyback-program-302971258.html">PR Newswire — Ascend repurchase</a></li>
+<li><a href="https://teamster.org/2026/07/ascend-wellness-teamsters-win-biggest-cannabis-strike-in-u-s-history/">Teamsters — Ascend contract, July 2026</a></li>
+<li><a href="https://www.prnewswire.com/news-releases/ascend-wellness-holdings-sharpens-focus-on-core-markets-with-announcement-of-intent-to-sell-pennsylvania-assets-and-michigan-retail-302958322.html">PR Newswire — Ascend PA/MI exit</a></li>
+<li><a href="https://www.cannabis.ca.gov/about-us/announcements/">CA DCC — announcements</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/VRNO/history/">stockanalysis.com — VRNO</a></li>
+<li><a href="https://www.stocktitan.net/news/VRNO/">StockTitan — Verano news</a></li>
+<li><a href="https://mjbizdaily.com/news/florida-sues-6-medical-marijuana-companies-over-alleged-deceptive-marketing/619472/">MJBizDaily — Florida AG suit</a></li>
+<li><a href="https://stockanalysis.com/etf/msos/history/">stockanalysis.com — MSOS</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/GTBIF/history/">stockanalysis.com — GTBIF</a></li>
+<li><a href="https://stockanalysis.com/stocks/trlv/history/">stockanalysis.com — TRLV</a></li>
+<li><a href="https://stockanalysis.com/quote/cse/JUSH/history/">stockanalysis.com — JUSH</a></li>
+<li><a href="https://stockanalysis.com/stocks/glas/history/">stockanalysis.com — GLAS</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/VREOF/history/">stockanalysis.com — VREOF</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/CURLF/history/">stockanalysis.com — CURLF</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/CRLBF/history/">stockanalysis.com — CRLBF</a></li>
+<li><a href="https://stockanalysis.com/quote/otc/TSNDF/history/">stockanalysis.com — TSNDF</a></li>
+<li><a href="https://www.businesswire.com/news/home/20261223810040/en/Organigram-Announces-Shareholder-Approval-of-its-Acquisition-of-Aurora-Cannabis">Business Wire — Organigram vote</a></li>
+<li><a href="https://ir.jushico.com/news-events/press-releases">Jushi IR</a></li>
+<li><a href="https://www.globenewswire.com/news-release/2026/12/14/3421032/0/en/vireo-growth-inc-completes-acquisition-of-planet-13-holdings-inc.html">GlobeNewswire — Vireo completes Planet 13</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/0001756770/000162828026078875/curlf-20261210.htm">SEC 8-K — Curaleaf Treevana option</a></li>
+<li><a href="https://mjbizdaily.com/news/cannabis-mso-ayr-wellness-to-acquire-edibles-maker-wana-brands/619418/">MJBizDaily — AYR and Wana</a></li>
+<li><a href="https://www.cannabisbusinesstimes.com/finance/news/16579221/jushi-holdings-provides-business-updates-on-illinois-acquisition-virginia-cultivation-financing">Cannabis Business Times — Jushi Illinois</a></li>
+<li><a href="https://www.citybiz.co/article/307371/awh-to-acquire-ohio-patient-access/">citybiz — Ascend Ohio Patient Access</a></li>
+<li><a href="https://norml.org/blog/2026/12/18/dea-judge-rejects-hhs-recommendation-to-reclassify-botanical-cannabis-to-schedule-iii/">NORML — ALJ recommendation</a></li>
+<li><a href="https://www.marijuanamoment.net/dea-wont-approve-any-california-medical-marijuana-businesses-for-rescheduling-protections-unless-state-addresses-its-concerns-officials-say/">Marijuana Moment — DEA and California</a></li>
+<li><a href="https://www.marijuanamoment.net/lack-of-federal-dea-registration-wont-trigger-state-action-against-medical-marijuana-businesses-mississippi-officials-say/">Marijuana Moment — Mississippi and DEA registration</a></li>
+<li><a href="https://www.foxrothschild.com/publications/dea-judge-wants-adult-use-marijuana-to-stay-in-schedule-i">Fox Rothschild — next steps</a></li>
+<li><a href="https://www.marijuanamoment.net/irs-issues-marijuana-tax-guidance-under-rescheduling-giving-medical-businesses-relief-for-all-of-2026-but-not-past-years/">Marijuana Moment — IRS guidance</a></li>
+<li><a href="https://www.marijuanamoment.net/massachusetts-lawmakers-reach-deal-on-bill-to-let-military-veterans-get-medical-marijuana-without-a-doctors-recommendation-and-add-new-qualifying-conditions/">Marijuana Moment — Massachusetts</a></li>
+<li><a href="https://www.marijuanamoment.net/new-york-lawmakers-bill-aims-to-fix-local-marijuana-tax-payments-after-comptroller-warns-of-discrepancies-and-confusion/">Marijuana Moment — New York tax bill</a></li>
+<li><a href="https://www.marijuanamoment.net/fda-says-it-could-take-until-2028-to-release-records-about-federal-hemp-thc-ban-new-filing-in-industry-lawsuit-shows/">Marijuana Moment — FDA records</a></li>
+<li><a href="https://www.streetwisereports.com/article/2026/12/28/one-cannabis-companys-cash-flow-potential-amid-the-nationwide-hemp-ban.html">Streetwise Reports — TerrAscend analysis</a></li>
+<li><a href="https://www.stocktitan.net/news/GTBIF/rise-dispensary-opens-first-nassau-county-location-in-yulee-bringing-6gknhieipn0z.html">StockTitan — RISE Yulee</a></li>
+<li><a href="https://ir.curaleaf.com/press-releases">Curaleaf IR</a></li>
+<li><a href="https://www.stocktitan.net/news/VREOF/">StockTitan — Vireo</a></li>
+<li><a href="https://glasshousebrands.com/">Glass House Brands</a></li>
+<li><a href="https://www.stocktitan.net/news/CRLBF/">StockTitan — Cresco</a></li>
+<li><a href="https://ir.terrascend.com/">TerrAscend IR</a></li>
+<li><a href="https://ir.ayrwellness.com/">AYR IR</a></li>
+<li><a href="https://www.stocktitan.net/news/GTBIF/">StockTitan — Green Thumb</a></li>
+<li><a href="https://www.marijuanamoment.net/trump-signs-farm-bill-changing-hemp-crop-rules-as-industry-group-pledges-to-push-congress-for-technical-fix-to-drafting-error/">Marijuana Moment — Farm Bill</a></li>
+</ul></section>
+<div class="colophon"><p><b>About this edition.</b> Compiled Tuesday, Dec. 29, 2026, after the U.S. close. Priority and watchlist names were searched individually; company, wire and regulator pages were checked, and blocked pages are noted above. Older items are dated and included where still live.</p><p><b>Not investment advice.</b> Intelligence for deal professionals; verify all figures before client use.</p><p><b>The Cannabis Ledger</b> · PGP Capital Advisors · Deal-Desk Intelligence · Daily</p></div></div>
+</body>
+</html>
